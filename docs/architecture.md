@@ -14,6 +14,20 @@ A **Repository Brain** is a published set of Markdown documents for one Git revi
 
 4. **Review and publish.** Each candidate goes through checks on its artifacts, evidence and completion obligations, followed by model review. Once all targets are accepted, Bridger checks them together, including their links. A reconciliation review looks for conflicts and duplicated ownership. Findings can send work back for repair. After acceptance, a manifest binds the documents to their source revision, graph snapshot and review records. Bridger builds the local search index before atomically selecting the publication in `.bridger/current`. [Validation and review](../src/bridger/memory/evaluation/) · [Publication](../src/bridger/repository_brain/publication.py) · [Build order](../src/bridger/init_pipeline.py)
 
+## Inside the review loop
+
+Each worker owns one part of the knowledge base. For a cancellation flow, the business-logic worker might explain when access expires, while the data-and-state worker might document where the expiry date is stored. The page about the rule can link to the page about storage, giving readers one place to verify each claim.
+
+![Workers draft topic pages, reviewers return findings to their owners, and a cross-topic review precedes publication](assets/memory-agents.svg)
+
+| Who acts | What they read | What they produce |
+| --- | --- | --- |
+| Topic worker | Its assigned questions, repository evidence, existing drafts, and outstanding findings | Markdown in its own topic folder, citations, and explicit unknowns. [Worker instructions](../src/bridger/memory/prompts/worker/system.md) |
+| Topic reviewer | The candidate pages, topic brief, completion state, and automated validation report | A verdict on coverage and quality. Findings return to the topic worker for revision. [Reviewer instructions](../src/bridger/memory/prompts/reviewer/system.md) |
+| Cross-topic reviewer | The accepted topic folders, ownership rules, and collection-wide validation report | A verdict on the collection. A contradiction or duplicated rule can reopen the affected topics. [Reconciliation instructions](../src/bridger/memory/prompts/reviewer/reconciliation.md) |
+
+The runtime schedules work, persists findings, and enforces the build budget. Workers investigate the source. Reviewers assess the material submitted to them. If a repair succeeds, the revised pages go through the checks again. Publication requires acceptance of the collection. A teammate can then audit a page against its cited revision. [Build orchestration](../src/bridger/repository_brain/harness.py) · [Inspecting an accepted page](workflows.md#audit-a-generated-page).
+
 ## What a question retrieves
 
 For a question such as *“Where does file indexing happen?”*, `understand` searches the published Markdown and queries the graph with the same text. Its result includes matching passages and graph context. Search combines keyword ranking (BM25) with local EmbeddingGemma vectors when available. If dense retrieval is unavailable, the result reports that it used keyword search. The calling agent can use the passages, paths and symbols to compose an answer. [Brain search](../src/bridger/navigation/brain.py) · [Query composition](../src/bridger/navigation/bridger.py)

@@ -1,52 +1,54 @@
 # ![Bridger — Repository knowledge from source](https://raw.githubusercontent.com/thpnt/bridger/main/docs/assets/bridger.svg)
 
-Bridger turns a Git checkout into documentation your team can read and your AI agents can query. It writes Markdown about how the product works and maps the code behind it. A developer tracing a dependency and a product lead drafting a ticket can start from the same reference and check it against the same commit.
+Bridger helps product teams answer **“What does our product actually do?”** from the code that ships. It turns a Git repository into readable pages about business rules, data, and architecture, with links back to the implementation. People can inspect those pages themselves or ask an AI agent to look something up.
 
-[Get started](https://github.com/thpnt/bridger/blob/main/docs/setup.md) · [Architecture](https://github.com/thpnt/bridger/blob/main/docs/architecture.md) · [Python package](https://pypi.org/project/usebridger/)
+**Bridger is an ongoing project.** The current release runs on a local checkout. The goal is for anyone in a company to ask product questions through a cloud-connected app in the AI workspace they already use.
 
-## What can I ask?
+[Try the local release](https://github.com/thpnt/bridger/blob/main/docs/setup.md) · [Explore the architecture](https://github.com/thpnt/bridger/blob/main/docs/architecture.md) · [Python package](https://pypi.org/project/usebridger/)
 
-**“Which files would we need to look at before changing this rule?”** Start with a question in your connected agent, or use the CLI. For example, in an initialized checkout of Bridger itself:
+## From a customer question to a change request
 
-```sh
-bridger understand "How does Bridger decide which files to index?"
-bridger impact build_file_index
-```
+Suppose a customer asks, **“If I cancel today, when does my team lose access?”** Before a product manager can propose a better cancellation experience, they need to know what happens today. Billing, permissions, and the customer-facing UI may each tell part of the story.
 
-The first query retrieves passages from the generated documentation alongside relevant code. The second traces relationships to an exact symbol. This edge came from running the released CLI on three of Bridger's own repository files:
+In a chat connected to that product's repository, the PM could ask a question like this.
 
-![prepare_repository calls build_file_index at line 21 of service.py](https://raw.githubusercontent.com/thpnt/bridger/main/docs/assets/indexing-call.svg)
+> Trace what happens to workspace access after cancellation. Show me where the rule lives, which exceptions you found, and what the code leaves uncertain. Then help me draft acceptance criteria for keeping access until the end of the billing period.
 
-That call shows where repository preparation hands off to indexing. A reviewer now has a specific line to inspect. A product lead can follow the same evidence to describe how a proposed indexing rule would change today's behavior. [Inspect the call](https://github.com/thpnt/bridger/blob/d69d9bffdd6a61dd86c2782f3c1e1a5d4e6b96c2/src/bridger/repository/service.py#L21) · [Walk through the example](https://github.com/thpnt/bridger/blob/main/docs/workflows.md).
+Bridger retrieves relevant documentation and code relationships. The chat uses that evidence to draft the ticket. Support can check the explanation against a source reference, and engineering can follow the same trail when reviewing the change. Everyone has a place to start without asking an engineer to reconstruct the behavior for each conversation. [Walk through a worked example using Bridger’s own code](https://github.com/thpnt/bridger/blob/main/docs/workflows.md).
 
-## Try it on your repository
+## How the knowledge stays connected to the product
 
-Install the CLI with [uv](https://docs.astral.sh/uv/getting-started/installation/). The package is called `usebridger` and the command is `bridger`.
+Bridger calls its reference for one Git revision the **Repository Brain**. People decide what should change, and the next committed implementation supplies the evidence for the next build. Today an engineer runs `bridger init` from the clean repository root and reconnects the agent to read the new publication.
+
+![A commit becomes a reviewed reference. Teammates query it, decide what to ship, then rebuild after the next commit.](https://raw.githubusercontent.com/thpnt/bridger/main/docs/assets/product-loop.svg)
+
+Inside each build, topic workers write pages from code evidence. A reviewer checks each topic, then a cross-topic reviewer reads the collection for contradictions. A finding goes back to the workers responsible for those pages. The accepted Markdown, its source revision, and the review records remain available for human inspection. This applies Andrej Karpathy’s persistent wiki idea to a team’s codebase. [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) · [Inside the review loop](https://github.com/thpnt/bridger/blob/main/docs/architecture.md#inside-the-review-loop).
+
+![Topic workers draft pages. Topic and cross-topic reviewers can return findings for repair before the Repository Brain is published.](https://raw.githubusercontent.com/thpnt/bridger/main/docs/assets/memory-agents.svg)
+
+## Where Bridger is heading
+
+Today, an engineer can build a Brain locally, read or share its Markdown, and connect compatible agents through the Model Context Protocol (MCP). A product teammate using a connected client can ask questions in ordinary language and follow the evidence.
+
+The intended destination is a **cloud platform a company can use as a hosted service or deploy in its own cloud**. A shared MCP app would let employees use Bridger directly inside ChatGPT and other compatible workspaces. A PM could go from a customer request to a grounded spec, and a coding agent could implement the approved change using the same reference. Individual teammates would no longer need to set up a local checkout.
+
+That vision includes refreshing knowledge as code changes, a shared glossary for product terms, and architecture decision records that preserve *why* a choice was made.
+
+## Try Bridger today
+
+From the root of a clean Git checkout, install the released CLI and build a graph preview without an API key. [Install uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```sh
 uv tool install --python 3.11 usebridger
-```
-
-**Start at the root of a clean Git checkout.** To see what Bridger can extract before connecting a model, run:
-
-```sh
 bridger init --mode deterministic
 ```
 
-Open `GRAPH_REPORT.md` in the snapshot directory printed by the command. It describes the repository's structure. To generate the topic guides and enable queries, run a full build. This sends selected repository context to OpenAI, incurs API usage, and stores the results locally under `.bridger/`.
+Open `GRAPH_REPORT.md` in the snapshot directory printed by the command. To generate the topic pages and enable questions, run a full build. It sends selected repository context to OpenAI, incurs API usage, and stores the result under `.bridger/`.
 
 ```sh
 bridger auth set-key
 bridger init --reasoning low
-bridger understand "Where are the entry points to this project?"
+bridger understand "Where are the main business rules in this repository?"
 ```
 
-To use the result in Codex, run `codex mcp add bridger -- bridger mcp` and open Codex in the initialized checkout. Ask it to *use Bridger to explain an entry point and show the source*. A compatible client launches the local MCP server and can search the docs, inspect symbols, or trace a dependency path. [Claude Code, Cursor, and configuration details](https://github.com/thpnt/bridger/blob/main/docs/setup.md#connect-an-mcp-client).
-
-## What the team can review
-
-Bridger calls the published reference a **Repository Brain**. It ties Markdown pages about topics such as business rules, architecture, data, and testing to a code graph and a Git revision. Open a page in your editor, check a claim against the cited source, or share an excerpt and its commit with a teammate. Agents connected to that checkout can query the same publication across sessions. [How a Brain is built and reviewed](https://github.com/thpnt/bridger/blob/main/docs/architecture.md).
-
-The design draws on Andrej Karpathy's idea of compiling knowledge into a persistent wiki. Today, commit your changes and rerun `bridger init` to refresh it, then reconnect your agent. The longer-term goal is to keep that reference current as code changes, extend it with a shared glossary and architecture decision records, and let product teams carry evidence into specifications and tickets through their chosen AI tools. [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) · [Design documents](https://github.com/thpnt/bridger/tree/main/docs/bridger).
-
-[Documentation and contributor checks](https://github.com/thpnt/bridger/tree/main/docs) · [Apache 2.0 license](https://github.com/thpnt/bridger/blob/main/LICENSE) · [Graphify attribution](https://github.com/thpnt/bridger/tree/main/THIRD_PARTY_NOTICES/Graphify)
+[Connect Codex, Claude Code, or Cursor](https://github.com/thpnt/bridger/blob/main/docs/setup.md#connect-an-mcp-client) · [Documentation and contributor checks](https://github.com/thpnt/bridger/tree/main/docs) · [Apache 2.0 license](https://github.com/thpnt/bridger/blob/main/LICENSE) · [Graphify attribution](https://github.com/thpnt/bridger/tree/main/THIRD_PARTY_NOTICES/Graphify)

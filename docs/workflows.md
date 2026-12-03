@@ -26,6 +26,10 @@ bridger impact build_file_index
 
 Read the affected graph as a list of places to inspect. A call edge gives you a concrete caller to check. A containment edge identifies where a symbol lives. If a name is ambiguous, retry with one of the returned selectors. If the result reports truncation, narrow the question. Use `--json` to retain the machine-readable result, including the revision.
 
+For example, the released CLI found the following call when run against three of Bridger's own repository files. A reviewer can open the exact line where repository preparation hands off to indexing. [Inspect the call at the tested revision](https://github.com/thpnt/bridger/blob/d69d9bffdd6a61dd86c2782f3c1e1a5d4e6b96c2/src/bridger/repository/service.py#L21).
+
+![prepare_repository calls build_file_index at line 21 of service.py](assets/indexing-call.svg)
+
 ## Audit a generated page
 
 1. Open a Markdown page under `.bridger/memory/` in your editor. The current publication manifest and its accepted artifact references identify the reviewed pages.

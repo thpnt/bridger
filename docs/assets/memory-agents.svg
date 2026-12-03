@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="466" viewBox="0 0 760 466" role="img" aria-labelledby="title description">
+  <title id="title">Who writes and reviews the Repository Brain</title>
+  <desc id="description">Topic workers inspect code and draft Markdown with evidence. After deterministic checks, a topic reviewer reviews each candidate. Once all topics pass, a cross-topic reviewer checks the collection. Findings from either review go back to the affected workers. Once accepted, the collection is published as the Repository Brain.</desc>
+  <defs>
+    <marker id="forward" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 5 3-5 3" fill="none" stroke="#48685a" stroke-width="1.5"/></marker>
+    <marker id="repair" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 5 3-5 3" fill="none" stroke="#914d2c" stroke-width="1.5"/></marker>
+  </defs>
+  <rect x=".5" y=".5" width="759" height="465" rx="10" fill="#faf7ec" stroke="#a9b5a8"/>
+  <text x="30" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="32" fill="#17362e">How the agents build shared memory</text>
+  <path d="M30 65h700" stroke="#c6cdc0"/>
+  <g stroke-width="1.3">
+    <rect x="30" y="93" width="300" height="129" rx="8" fill="#e1eadc" stroke="#a9b5a8"/>
+    <rect x="430" y="93" width="300" height="129" rx="8" fill="#faf7ec" stroke="#a9b5a8"/>
+    <rect x="430" y="312" width="300" height="122" rx="8" fill="#faf7ec" stroke="#a9b5a8"/>
+    <rect x="30" y="312" width="300" height="122" rx="8" fill="#18392e" stroke="#18392e"/>
+  </g>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#48685a" marker-end="url(#forward)">
+      <path d="M338 138h84"/><path d="M588 230v74"/><path d="M422 374h-84"/>
+    </g>
+    <g stroke="#914d2c" stroke-dasharray="4 5">
+      <path d="M422 193h-84" marker-end="url(#repair)"/>
+      <path d="M448 304v-43H182v-31" marker-end="url(#repair)"/>
+    </g>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#18392e" font-size="22" font-weight="bold">
+      <text x="48" y="127">Topic workers</text><text x="448" y="127">Topic reviewer</text>
+      <text x="448" y="347">Cross-topic reviewer</text><text x="48" y="347" fill="#fff3db">Repository Brain</text>
+    </g>
+    <g fill="#40584c" font-size="17">
+      <text x="48" y="158">Read code and graph evidence.</text>
+      <text x="48" y="183">Write pages on business rules,</text><text x="48" y="205">data, architecture and more.</text>
+      <text x="448" y="158">After automated checks, assess</text><text x="448" y="181">the topic against its brief and</text><text x="448" y="204">the evidence the worker cites.</text>
+      <text x="448" y="378">Read accepted topics together.</text><text x="448" y="401">Flag conflicts, repeated claims</text><text x="448" y="422">and inconsistent terminology.</text>
+      <text x="48" y="378" fill="#d9e7da">Publish the accepted pages</text><text x="48" y="401" fill="#d9e7da">and their links to one revision.</text>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="380" y="126" fill="#40584c">Draft</text><text x="380" y="182" fill="#7e482c">Revise</text>
+      <text x="316" y="251" fill="#7e482c">Reopen affected topics</text>
+      <text x="380" y="361" fill="#40584c">Accept</text>
+    </g>
+    <text x="599" y="271" fill="#40584c" font-size="15">All topics pass</text>
+  </g>
+</svg>
