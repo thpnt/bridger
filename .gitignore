@@ -228,9 +228,9 @@ data/prompts/baseline-with-refer.md
 AGENTS.md
 */ENDPOINTS.md
 
-docs/
-docs/bridger/
-docs/instructions/
-docs/knowledge/
+# Keep unpublished design and research notes local.
+/docs/bridger/*/
+/docs/instructions/
+/docs/knowledge/
 
 .bridger/

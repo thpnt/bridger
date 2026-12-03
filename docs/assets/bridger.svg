@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-labelledby="title description">
+  <title id="title">Bridger</title>
+  <desc id="description">An orange arch bridge drawn like the layered pages of a book on a dark green field. Repository knowledge from source.</desc>
+  <defs>
+    <path id="span" d="M0 148V46L275 8v109l-18 3V88c0-22-12-34-27-32-14 2-26 17-26 39v32l-18 3V98c0-22-12-35-27-33s-27 19-27 41v32l-18 3v-33c0-23-12-36-27-34s-28 19-28 42v32l-20 3v-34c0-18-9-29-20-28-9 2-17 13-19 29z"/>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#64857a"/></pattern>
+    <linearGradient id="fade"><stop stop-color="#132c28" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <mask id="grid-mask"><rect x="492" y="0" width="508" height="260" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1000" height="260" rx="8" fill="#132c28"/>
+  <rect x="492" width="508" height="260" fill="url(#grid)" opacity=".55" mask="url(#grid-mask)"/>
+  <g transform="translate(598 44)" stroke-linejoin="round">
+    <g fill="#203932" stroke="#f4a66f" stroke-width="1.15">
+      <use href="#span" transform="translate(43 -19)"/>
+      <use href="#span" transform="translate(36 -16)"/>
+      <use href="#span" transform="translate(29 -13)"/>
+      <use href="#span" transform="translate(22 -10)"/>
+      <use href="#span" transform="translate(15 -7)"/>
+      <use href="#span" transform="translate(8 -4)"/>
+    </g>
+    <use href="#span" fill="#ef9867" stroke="#ffcba1" stroke-width="1.5"/>
+    <path d="m0 53 275-38M0 58l275-38" fill="none" stroke="#8c563d" stroke-width="1"/>
+    <g fill="none" stroke="#83a89b" stroke-width="1">
+      <path d="m-20 174 318-44m-316 53 318-44" opacity=".65"/>
+      <path d="m-27 179 13-10m305-33 13-10" />
+    </g>
+  </g>
+  <text x="54" y="144" fill="#fff3db" font-family="Georgia, 'Times New Roman', serif" font-size="101" letter-spacing="-5.5">Bridger</text>
+  <text x="59" y="191" fill="#d9e7da" font-family="Arial, Helvetica, sans-serif" font-size="25" letter-spacing=".1">Repository knowledge from source</text>
+</svg>

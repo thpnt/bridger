@@ -1,8 +1,7 @@
 ---
 name: bridger
 description: Use Bridger repository intelligence while coding. Apply when understanding an unfamiliar codebase or subsystem, investigating architecture or behavior, locating relevant implementation context, or analyzing the potential impact of changing exact symbols. Prefer Bridger before broad repository exploration when additional context is needed.
----
-
+license: Apache-2.0
 ---
 
 # Bridger
@@ -29,14 +28,14 @@ understand(query)
 impact(symbols)
 ```
 
-If the MCP server is unavailable but the `bridger` CLI is installed, use:
+For example, from an initialized checkout of Bridger itself:
 
 ```bash
 bridger understand "How does repository initialization work?"
-bridger impact RepositoryLoader load_manifest
+bridger impact prepare_repository build_file_index
 ```
 
-The CLI exposes these two high-level operations. The MCP server also exposes
+For another repository, choose exact symbols from its source. The CLI exposes these two high-level operations. The MCP server also exposes
 graph-native tools for structural relationship discovery; see the
 `bridger-graph` skill for guidance on when to use them.
 
@@ -94,19 +93,19 @@ Typical cases include:
 Pass exact symbol selectors:
 
 ```text
-impact(["RepositoryLoader"])
+impact(["prepare_repository"])
 ```
 
 or:
 
 ```bash
-bridger impact RepositoryLoader
+bridger impact prepare_repository
 ```
 
 Multiple symbols can be analyzed together:
 
 ```text
-impact(["RepositoryLoader", "load_manifest"])
+impact(["prepare_repository", "build_file_index"])
 ```
 
 Do not pass a prose change description to `impact`.

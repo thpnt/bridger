@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="540" viewBox="0 0 840 540" role="img" aria-labelledby="title description">
+  <title id="title">How Bridger builds and serves a Repository Brain</title>
+  <desc id="description">Read downwards. Initialization extracts a graph from a Git checkout. OpenAI labels its communities and helps workers author and review topic pages. A manifest binds accepted pages and graph evidence to a revision. The CLI and local MCP server read the selected publication.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l7 4-7 4" fill="none" stroke="#557367" stroke-width="1.4"/></marker>
+  </defs>
+  <rect x=".5" y=".5" width="839" height="539" rx="10" fill="#faf7ec" stroke="#a9b5a8"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="34" y="48" font-family="Georgia, 'Times New Roman', serif" font-size="33" fill="#17362e">From a commit to a query</text>
+    <g stroke="#c6cdc0"><path d="M34 69h772M34 176h772M34 299h772M34 421h772"/></g>
+    <g fill="#43594d" font-size="16">
+      <text x="34" y="115">Extract</text>
+      <text x="34" y="226">Author &amp; review</text>
+      <text x="34" y="350">Publish</text>
+      <text x="34" y="471">Query</text>
+    </g>
+    <g fill="none" stroke="#557367" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M197 133v64"/><path d="M197 250v70"/><path d="M197 377v65"/>
+    </g>
+    <g stroke="#537164" stroke-width="1.4">
+      <rect x="176" y="91" width="42" height="42" rx="8" fill="#e1eadc"/>
+      <rect x="176" y="207" width="42" height="42" rx="8" fill="#f3cfb1"/>
+      <rect x="176" y="330" width="42" height="42" rx="8" fill="#e1eadc"/>
+      <rect x="176" y="454" width="42" height="42" rx="8" fill="#18392e"/>
+    </g>
+    <g fill="none" stroke="#224636" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M188 119l9-15 9 15z"/><g fill="#e1eadc"><circle cx="188" cy="119" r="3"/><circle cx="197" cy="104" r="3"/><circle cx="206" cy="119" r="3"/></g>
+      <path d="M187 219h13l6 6v12h-19zm13 0v6h6m-15 4h11m-11 4h8"/>
+      <path d="m185 347 12-6 12 6-12 6zm0 5 12 6 12-6m-24 6 12 6 12-6"/>
+      <path d="m186 469 6 5-6 5m10 1h10" stroke="#fbf4df"/>
+    </g>
+    <g font-size="23" font-weight="bold" fill="#19382d">
+      <text x="242" y="109">Git checkout → graph snapshot</text>
+      <text x="242" y="223">Graph evidence → topic pages</text>
+      <text x="242" y="346">Accepted pages → selected publication</text>
+      <text x="242" y="469">CLI and local MCP server</text>
+    </g>
+    <g font-size="17" fill="#40584c">
+      <text x="242" y="137">Index files, resolve symbols and record relationships.</text>
+      <text x="242" y="250">OpenAI labels communities. Workers write pages that</text>
+      <text x="242" y="273">undergo individual and cross-topic review.</text>
+      <text x="242" y="374">Bind pages, graph and labels to one revision.</text>
+      <text x="242" y="397">Build the search index and select the publication.</text>
+      <text x="242" y="497">Retrieve passages, inspect symbols and follow graph edges.</text>
+    </g>
+  </g>
+</svg>

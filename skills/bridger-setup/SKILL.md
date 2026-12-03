@@ -1,8 +1,7 @@
 ---
 name: bridger-setup
 description: Install, configure, verify, or troubleshoot Bridger for coding agents. Use when the user asks to install Bridger, set up Bridger, configure the Bridger MCP server, connect Bridger to Codex, Claude Code, or Cursor, or diagnose why Bridger MCP tools are unavailable.
----
-
+license: Apache-2.0
 ---
 
 # Bridger Setup
@@ -25,28 +24,9 @@ This skill handles runtime and MCP configuration.
 
 ## Target state
 
-A successful setup has:
-
-```text
-`bridger` available on PATH
-
-and
-
-the current coding-agent host configured to launch:
-
-    bridger mcp
-
-and
-
-the host can discover exactly these Bridger MCP tools:
-
-    understand
-    impact
-```
-
-The MCP server is local stdio.
-
-There is no Bridger daemon, localhost port, HTTP service, or separate MCP package.
+The host can launch `bridger mcp` over local stdio and discover all ten tools.
+After a full initialization, a call to `understand` retrieves repository context.
+Use the checklist in [End-to-end verification](#end-to-end-verification).
 
 ## Setup principles
 
@@ -80,7 +60,7 @@ uv --version
 If uv is installed, install Bridger:
 
 ```bash
-uv tool install usebridger
+uv tool install --python 3.11 usebridger
 ```
 
 The PyPI distribution is:
@@ -112,7 +92,7 @@ impact
 mcp
 ```
 
-If `uv tool install usebridger` succeeds but `bridger` is not found, check whether uv's tool executable directory is on `PATH`. Use uv's supported shell-path setup rather than inventing a custom symlink.
+If `uv tool install --python 3.11 usebridger` succeeds but `bridger` is not found, check whether uv's tool executable directory is on `PATH`. Use uv's supported shell-path setup rather than inventing a custom symlink.
 
 If uv itself is unavailable, use the current official uv installation procedure appropriate for the user's operating system before continuing. Do not silently substitute another Python installation mechanism.
 
@@ -195,21 +175,7 @@ bridger
 
 is configured.
 
-When possible, verify from a Codex session that Bridger exposes:
-
-```text
-understand
-impact
-query_graph
-search_repository
-get_graph_entity
-get_graph_neighbors
-get_graph_subgraph
-get_graph_path
-list_graph_communities
-get_graph_community
-```
-
+Check the ten tools in [End-to-end verification](#end-to-end-verification).
 If Codex already has a different `bridger` registration, inspect it before replacing it.
 
 If current Codex syntax differs from these instructions, inspect:
@@ -250,21 +216,7 @@ claude mcp list
 
 Confirm that `bridger` is configured and can connect.
 
-Then verify that the connected server exposes:
-
-```text
-understand
-impact
-query_graph
-search_repository
-get_graph_entity
-get_graph_neighbors
-get_graph_subgraph
-get_graph_path
-list_graph_communities
-get_graph_community
-```
-
+Check the ten tools in [End-to-end verification](#end-to-end-verification).
 If the current Claude Code CLI rejects the documented command form, inspect:
 
 ```bash
@@ -291,9 +243,9 @@ For a repository-specific configuration, use:
 .cursor/mcp.json
 ```
 
-Prefer global configuration unless the user explicitly wants the MCP declaration committed with the repository.
+Prefer a project-scoped entry for a server tied to one checkout.
 
-## Global configuration
+## Workspace configuration
 
 Merge a `bridger` entry into the existing `mcpServers` object.
 
@@ -327,21 +279,7 @@ agent mcp list
 
 Otherwise verify through Cursor's MCP configuration/status interface.
 
-Confirm that the Bridger server becomes connected and exposes:
-
-```text
-understand
-impact
-query_graph
-search_repository
-get_graph_entity
-get_graph_neighbors
-get_graph_subgraph
-get_graph_path
-list_graph_communities
-get_graph_community
-```
-
+Check the ten tools in [End-to-end verification](#end-to-end-verification).
 Do not consider merely writing `mcp.json` sufficient verification if a runtime check is available.
 
 # Step 4 — Verify Bridger from a repository
@@ -352,7 +290,7 @@ Inside the repository the user wants to work on, Bridger requires a published Re
 
 If the repository is already initialized, do not rebuild it merely as part of setup.
 
-If Bridger consumption reports that no current Repository Brain exists, the repository needs initialization:
+If a query reports that no current Repository Brain exists, run the following at the Git repository root. Full initialization can send selected repository content to OpenAI and incurs API usage. Configure a key with `bridger auth set-key` or `OPENAI_API_KEY` first.
 
 ```bash
 bridger init
@@ -371,7 +309,7 @@ Otherwise report that initialization is the remaining step and provide the comma
 
 ## Repository resolution
 
-Normal Bridger commands resolve the Git repository containing the current working directory.
+Run `bridger init` at the Git root. Once the Brain is published, `understand` and `impact` can resolve the repository from a nested directory.
 
 These are valid workflows:
 
@@ -401,7 +339,7 @@ bridger mcp --repository <path>
 
 only when explicit workspace binding is necessary.
 
-# Step 5 — End-to-end verification
+## End-to-end verification
 
 After setup, verify as much of the actual chain as the current host permits:
 
@@ -477,21 +415,7 @@ If Bridger reports that no current Repository Brain publication exists, initiali
 
 ## Server exists but tools are not visible
 
-The Bridger MCP server should expose:
-
-```text
-understand
-impact
-query_graph
-search_repository
-get_graph_entity
-get_graph_neighbors
-get_graph_subgraph
-get_graph_path
-list_graph_communities
-get_graph_community
-```
-
+Check the ten tools in [End-to-end verification](#end-to-end-verification).
 Inspect the host's MCP status and restart or open a new coding-agent session if the host does not reload MCP configuration dynamically.
 
 Do not configure graph tools as separate MCP servers; they are part of the
@@ -501,7 +425,7 @@ existing Bridger server.
 
 The MCP process is bound to one repository for its lifetime.
 
-If a host reused a process after switching workspaces, restart the MCP connection/session so Bridger launches for the correct repository.
+Restart the MCP connection after changing workspaces or publishing a new revision. Each server reuses its open navigator.
 
 Do not attempt to switch repositories through the `understand` or `impact` tool arguments.
 
@@ -523,7 +447,7 @@ Do not:
 
 ```text
 Runtime
-    uv tool install usebridger
+    uv tool install --python 3.11 usebridger
         ↓
     bridger executable
 

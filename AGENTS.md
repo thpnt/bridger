@@ -79,7 +79,3 @@ Prefer established, well-maintained libraries when they reduce overall complexit
 Lean on the dependencies already in the project before writing your own implementation or adding packages. Do not assume a library lacks a capability without checking its documentation and types.
 
 Make architectural decisions for the long term. Do not accept a stopgap that only works for now and is meant to be replaced later.
-
-
-
-@/Users/theopinto--dalle/.codex/RTK.md

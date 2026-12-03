@@ -1,5 +1,7 @@
 # Bridger — Product Vision and Core Engine Design
 
+> **Design history.** This document describes the original product direction, including proposed commands. For the shipped interfaces and current refresh workflow, see the [architecture guide](../../architecture.md).
+
 **Status:** Foundational product and architecture document  
 **Date:** 4 August 2026  
 **Scope:** Product vision, core engine responsibilities, ownership boundaries, data flows, artifact model, agent roles, and initial product surfaces.

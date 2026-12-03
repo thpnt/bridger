@@ -1,6 +1,7 @@
 ---
 name: bridger-graph
 description: Use Bridger's repository graph to discover and traverse structural relationships in a codebase. Apply when determining what calls, depends on, connects to, surrounds, or belongs with a repository entity; tracing paths between components; exploring subsystem boundaries or graph communities; or following structural context returned by Bridger. Prefer graph-native exploration over broad repository searching when the missing information is relationship topology.
+license: Apache-2.0
 ---
 
 # Bridger Graph
@@ -121,7 +122,7 @@ Examples:
 ```text
 FleetRuntimeStore
 RepositoryNavigator
-PersistenceManager
+BridgerNavigator
 ```
 
 It can return:
@@ -140,13 +141,7 @@ If several candidates are returned, inspect them rather than guessing.
 
 ## Inspect exact entities
 
-Use:
-
-```text
-get_graph_entity
-```
-
-after identifying an exact graph entity.
+Use `get_graph_entity` after identifying an exact graph entity.
 
 This is useful for inspecting:
 
@@ -174,13 +169,7 @@ Call it when the additional entity details or enrichment are useful.
 
 ## Follow direct relationships
 
-Use:
-
-```text
-get_graph_neighbors
-```
-
-when you need the immediate topology around one known node.
+Use `get_graph_neighbors` when you need the immediate topology around one known node.
 
 Typical uses:
 
@@ -204,29 +193,11 @@ both
 
 Interpret direction relative to the graph edge direction.
 
-Use:
+Use `incoming` when interested in relationships entering the node.
 
-```text
-incoming
-```
+Use `outgoing` when interested in relationships leaving the node.
 
-when interested in relationships entering the node.
-
-Use:
-
-```text
-outgoing
-```
-
-when interested in relationships leaving the node.
-
-Use:
-
-```text
-both
-```
-
-when exploring the local neighborhood without a directional constraint.
+Use `both` when exploring the local neighborhood without a directional constraint.
 
 The tool also supports filtering by exact graph relations.
 
@@ -234,13 +205,7 @@ Do not guess relation names unnecessarily. If the relevant relation vocabulary i
 
 ## Expand a local topology
 
-Use:
-
-```text
-get_graph_subgraph
-```
-
-when one-hop neighbors are insufficient and you need a bounded multi-hop view around a known node.
+Use `get_graph_subgraph` when one-hop neighbors are insufficient and you need a bounded multi-hop view around a known node.
 
 Typical uses:
 
@@ -266,13 +231,7 @@ Do not request a large subgraph when one-hop neighbors or a focused path can ans
 
 ## Connect two known entities
 
-Use:
-
-```text
-get_graph_path
-```
-
-when both endpoints are known and the question is how they connect.
+Use `get_graph_path` when both endpoints are known and the question is how they connect.
 
 Examples:
 
@@ -307,13 +266,7 @@ Do not interpret a truncated empty result as proof that no connection exists.
 
 ## Explore structural communities
 
-Use:
-
-```text
-list_graph_communities
-```
-
-when you need repository-wide structural grouping or do not yet know which subsystem to investigate.
+Use `list_graph_communities` when you need repository-wide structural grouping or do not yet know which subsystem to investigate.
 
 This is useful for questions such as:
 
@@ -392,7 +345,7 @@ For example:
 ```text
 graph traversal
     ↓
-src/runtime/store.py:L40-L90
+src/bridger/memory/persistence/durability.py:L512
     ↓
 read source directly
     ↓
@@ -423,13 +376,7 @@ Do not reproduce impact analysis manually through repeated neighbor or subgraph 
 
 ## Respect graph completeness
 
-Several graph tools return bounded results.
-
-Always inspect:
-
-```text
-truncated
-```
+Several graph tools return bounded results. Inspect their `truncated` flag.
 
 If `truncated` is true:
 
@@ -459,37 +406,13 @@ Do not arbitrarily choose between ambiguous entities.
 
 Choose the smallest operation that answers the structural question.
 
-Prefer:
+Prefer `get_graph_neighbors` over a large subgraph for one-hop questions.
 
-```text
-get_graph_neighbors
-```
+Prefer `get_graph_path` over exploratory multi-hop expansion when both endpoints are already known.
 
-over a large subgraph for one-hop questions.
+Prefer `get_graph_subgraph` when the local topology itself is the object of investigation.
 
-Prefer:
-
-```text
-get_graph_path
-```
-
-over exploratory multi-hop expansion when both endpoints are already known.
-
-Prefer:
-
-```text
-get_graph_subgraph
-```
-
-when the local topology itself is the object of investigation.
-
-Prefer:
-
-```text
-get_graph_community
-```
-
-when investigating subsystem membership or boundaries.
+Prefer `get_graph_community` when investigating subsystem membership or boundaries.
 
 Avoid issuing overlapping graph calls that reproduce context already returned by an earlier call.
 
